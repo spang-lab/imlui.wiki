@@ -1,0 +1,197 @@
+{
+  "editor.minimap.enabled": false,
+  "editor.wrappingIndent": "indent",
+  "editor.overviewRulerBorder": false,
+  "[markdown]": {
+    "editor.quickSuggestions": {
+      "comments": "on",
+      "strings": "on",
+      "other": "on"
+    }
+  },
+  "files.defaultLanguage": "markdown",
+  "files.exclude": {
+    "**/node_modules": true
+  },
+  "files.watcherExclude": {
+    "**/node_modules": true
+  },
+  "foam.edit.linkReferenceDefinitions": "off",
+  "foam.openDailyNote.directory": "journal",
+  "foam.openDailyNote.titleFormat": "fullDate",
+  "git.enableSmartCommit": true,
+  "git.postCommitCommand": "sync",
+  "markdown.preview.breaks": true,
+  "pasteImage.path": "${projectRoot}/attachments/images",
+  "pasteImage.showFilePathConfirmInputBox": true,
+  "prettier.singleQuote": false,
+  "cSpell.enabled": true,
+  "cSpell.language": "en,de-de",
+  "cSpell.words": [
+    "Albrecht",
+    "appobj",
+    "appstate",
+    "Autoreload",
+    "Biersack",
+    "blockquote",
+    "Breadcrumbbar",
+    "breakr",
+    "cachem",
+    "Clubpay",
+    "commandline",
+    "covariate",
+    "Dachrechner",
+    "Daes",
+    "dataframe",
+    "Dataframe",
+    "Dataframes",
+    "devel",
+    "devmode",
+    "displaynames",
+    "elif",
+    "elsewise",
+    "EPEL",
+    "evaljs",
+    "excalidraw",
+    "facebook",
+    "foambubble",
+    "Freenom",
+    "frontends",
+    "funcs",
+    "Furtmayrstraße",
+    "Geschäftsführer",
+    "Gesellschafter",
+    "getdata",
+    "Gollum",
+    "gollumwiki",
+    "Herzog",
+    "hndl",
+    "hosters",
+    "Hostmachine",
+    "httpuv",
+    "HTTPUV",
+    "imlserver",
+    "imlservjs",
+    "imlui",
+    "Inovatik",
+    "inovatikr",
+    "IONOS",
+    "Jehle",
+    "journaling",
+    "jscookie",
+    "Krug",
+    "Lenz",
+    "libpq",
+    "libsodium",
+    "mathcal",
+    "Meisterschule",
+    "mkdocs",
+    "msdp",
+    "nextra",
+    "nopush",
+    "openssl",
+    "pdat",
+    "penv",
+    "pkgload",
+    "Postausgangsserver",
+    "Posteingangsserver",
+    "postgresql",
+    "princpls",
+    "qwer",
+    "rcmdcheck",
+    "reactives",
+    "Reactives",
+    "reactivevalues",
+    "revdep",
+    "rightclick",
+    "rmcookie",
+    "roamlink",
+    "runserver",
+    "satisfice",
+    "Schierstadt",
+    "sctr",
+    "sdat",
+    "sendfile",
+    "setcookie",
+    "shinyserver",
+    "Shinysever",
+    "sila",
+    "sqlite",
+    "startmenu",
+    "Straße",
+    "tabset",
+    "testcases",
+    "testimg",
+    "tobi",
+    "Tobi",
+    "toscm",
+    "tric",
+    "tsne",
+    "umap",
+    "usecase",
+    "Usecases",
+    "Wanzl",
+    "Webserver",
+    "Weinhuber",
+    "wikilink",
+    "wikilinks"
+  ],
+  "markdownlint.config": {
+    "MD001": true, /* heading-increment/header-increment - Heading levels should only increment by one level at a time */
+    "MD002": false, /* DEPRECATED, first-heading-h1/first-header-h1 - First heading should be a top-level heading */
+    "MD003": true, /* heading-style/header-style - Heading style */
+    "MD004": false, /* ul-style - Unordered list style */
+    "MD005": true, /* list-indent - Inconsistent indentation for list items at the same level */
+    "MD006": true, /* DEPRECATED, ul-start-left - Consider starting bulleted lists at the beginning of the line */
+    "MD007": true, /* ul-indent - Unordered list indentation */
+    "MD009": true, /* no-trailing-spaces - Trailing spaces */
+    "MD010": true, /* no-hard-tabs - Hard tabs */
+    "MD011": true, /* no-reversed-links - Reversed link syntax */
+    "MD012": true, /* no-multiple-blanks - Multiple consecutive blank lines */
+    "MD013": false, /* line-length - Line length */
+    "MD014": true, /* commands-show-output - Dollar signs used before commands without showing output */
+    "MD018": true, /* no-missing-space-atx - No space after hash on atx style heading */
+    "MD019": true, /* no-multiple-space-atx - Multiple spaces after hash on atx style heading */
+    "MD020": true, /* no-missing-space-closed-atx - No space inside hashes on closed atx style heading */
+    "MD021": true, /* no-multiple-space-closed-atx - Multiple spaces inside hashes on closed atx style heading */
+    "MD022": false, /* blanks-around-headings/blanks-around-headers - Headings should be surrounded by blank lines */
+    "MD023": true, /* heading-start-left/header-start-left - Headings must start at the beginning of the line */
+    "MD024": true, /* no-duplicate-heading/no-duplicate-header - Multiple headings with the same content */
+    "MD025": true, /* single-title/single-h1 - Multiple top-level headings in the same document */
+    "MD026": true, /* no-trailing-punctuation - Trailing punctuation in heading */
+    "MD027": true, /* no-multiple-space-blockquote - Multiple spaces after blockquote symbol */
+    "MD028": true, /* no-blanks-blockquote - Blank line inside blockquote */
+    "MD029": true, /* ol-prefix - Ordered list item prefix */
+    "MD030": true, /* list-marker-space - Spaces after list markers */
+    "MD031": false, /* blanks-around-fences - Fenced code blocks should be surrounded by blank lines */
+    "MD032": false, /* blanks-around-lists - Lists should be surrounded by blank lines */
+    "MD033": false, /* no-inline-html - Inline HTML */
+    "MD034": true, /* no-bare-urls - Bare URL used */
+    "MD035": false, /* hr-style - Horizontal rule style */
+    "MD036": false, /* no-emphasis-as-heading/no-emphasis-as-header - Emphasis used instead of a heading */
+    "MD037": true, /* no-space-in-emphasis - Spaces inside emphasis markers */
+    "MD038": true, /* no-space-in-code - Spaces inside code span elements */
+    "MD039": true, /* no-space-in-links - Spaces inside link text */
+    "MD040": true, /* fenced-code-language - Fenced code blocks should have a language specified */
+    "MD041": false, /* first-line-heading/first-line-h1 - First line in a file should be a top-level heading */
+    "MD042": true, /* no-empty-links - No empty links */
+    "MD043": true, /* required-headings/required-headers - Required heading structure */
+    "MD044": true, /* proper-names - Proper names should have the correct capitalization */
+    "MD045": true, /* no-alt-text - Images should have alternate text (alt text) */
+    "MD046": true, /* code-block-style - Code block style */
+    "MD047": false, /* single-trailing-newline - Files should end with a single newline character */
+    "MD048": true, /* code-fence-style - Code fence style */
+    "MD049": true, /* emphasis-style - Emphasis style should be consistent */
+    "MD050": true, /* strong-style - Strong style should be consistent */
+    "MD051": true, /* link-fragments - Link fragments should be valid */
+    "MD052": true, /* reference-links-images - Reference links and images should use a label that is defined */
+    "MD053": false, /* link-image-reference-definitions - Link and image reference definitions should be needed */
+  },
+  "cSpell.ignorePaths": ["meeting_notes.md"],
+  "foam.files.ignore": [
+    "**/_Sidebar.md"
+  ],
+  "markdown-preview-github-styles.colorTheme": "light",
+  "foam.completion.label": "path",
+  "foam.completion.useAlias": "whenPathDiffersFromTitle"
+}
