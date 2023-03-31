@@ -103,7 +103,7 @@ Now you should be able to access any app hosted from `/home/<user>/ShinyApps/<ap
 
 NGINX (pronounced "engine x") is a web server that can also be used as a reverse proxy, load balancer, mail proxy and HTTP cache (source: [Wikipedia](https://en.wikipedia.org/wiki/Nginx)). There are two versions os NGINX, a paid version called *NGINX Plus* and an open source version called *NGINX Open Source*. Whenever we talk about NGINX in the following, we mean the Open Source version. NGINX is developed at [hg.nginx.org/nginx](http://hg.nginx.org/nginx/) and the documentation can be accessed at [docs.nginx.com](https://docs.nginx.com/).
 
-## Nginx Config File
+## How to find the config file
 
 Use command `sudo nginx -t` to test the configuration file and print it's path. On Ubuntu 22.4 it's located at `/etc/nginx/nginx.conf`. The default config should look approximately like this:
 
@@ -131,11 +131,70 @@ http {
 }
 ```
 
-## Nginx SSL Encryption
+## How to configure a reverse proxy
+
+Add a new `server` directive to a file that is sourced by the nginx [config file](#how-to-find-the-config-file) e.g. `etc/nginx/sites-enabled/imlui.tux1404.tk` containing the required instructions. An example is shown below. All lines related to SSL in the example below require to obtain valid certificates first, as described in section [Enable SSL Encryption](#enable-ssl-encryption). After making the required changes, use command `nginx -t` to test the configuration and command `systemctl reload nginx` to reload nginx.
+
+```conf
+server {
+	server_name imlui.tux1404.tk www.imlui.tux1404.tk;
+	listen 443 ssl; # managed by Certbot
+	ssl_certificate /etc/letsencrypt/live/www.tux1404.tk/fullchain.pem; # managed by Certbot
+	ssl_certificate_key /etc/letsencrypt/live/www.tux1404.tk/privkey.pem; # managed by Certbot
+	include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+	ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+	location / {
+		proxy_pass http://localhost:3838/users/imlui/imlui/;
+		include proxy_params;
+		# Copied from https://support.posit.co/hc/en-us/articles/213733868-Running-Shiny-Server-with-a-Proxy
+		proxy_redirect / $scheme://$http_host/;
+		proxy_http_version 1.1;
+		proxy_set_header Upgrade $http_upgrade;
+		proxy_set_header Connection $connection_upgrade;
+		proxy_read_timeout 20d;
+		proxy_buffering off;
+	}
+}
+```
+
+**Important:** the above example uses the `$connection_upgrade` variable. If this variable doesn't exist yet in your configuration, you should add it to the `html` block in your [config file](#how-to-find-the-config-file), e.g.
+
+```ini
+user www-data;
+worker_processes auto;
+pid /run/nginx.pid;
+include /etc/nginx/modules-enabled/*.conf;
+events {
+	worker_connections 768;
+}
+http {
+	sendfile on;
+	tcp_nopush on;
+	tcp_nodelay on;
+	keepalive_timeout 65;
+	types_hash_max_size 2048;
+	include /etc/nginx/mime.types;
+	default_type application/octet-stream;
+	ssl_protocols TLSv1 TLSv1.1 TLSv1.2 TLSv1.3; # Dropping SSLv3, ref: POODLE
+	ssl_prefer_server_ciphers on;
+	access_log /var/log/nginx/access.log;
+	error_log /var/log/nginx/error.log;
+	gzip on;
+	include /etc/nginx/conf.d/*.conf;
+	include /etc/nginx/sites-enabled/*;
+	# Added Manually
+	map $http_upgrade $connection_upgrade {
+		default upgrade;
+		'' close;
+	}
+}
+```
+
+## How to enable SSL Encryption
 
 To enable SSL Encryption for any domain, just follow the instructions at [letsencrypt.org/getting-started](https://letsencrypt.org/getting-started/).
 
-__Note:__ in order to enable SSL Encryption you first need a domain pointing to the machine on which NGINX is running. For information on how to register new domains, follow the instruction from any [Domain Name Registrar](https://de.wikipedia.org/wiki/Domain_Name_Registrar). A relatively unreliable but cost-free domain name registrar is [freenom.com](https://freenom.com).
+__Note:__ in order to enable SSL Encryption you first need a domain pointing to the machine on which NGINX is running. For information on how to register new domains, follow the instruction from any [Domain Name Registrar](https://de.wikipedia.org/wiki/Domain_Name_Registrar). A relatively unreliable but cost-free domain name registrar that is suitable for testing is [freenom.com](https://freenom.com).
 
 __Example:__ the commands used to setup SSL Encryption on a machine running Ubuntu22.04 were:
 
@@ -149,8 +208,22 @@ sudo snap refresh core
 sudo snap install --classic certbot
 sudo ln -s /snap/bin/certbot /usr/bin/certbot
 # Get and install your certificates
-sudo certbot --nginx imlui.tux1404.tk www.imlui.tux1404.tk
+sudo certbot --nginx -d imlui.tux1404.tk -d www.imlui.tux1404.tk
 # Test automatic renewal
 sudo certbot renew --dry-run
 # Visit https://yourwebsite.com/ to confirm that Certbot worked
 ```
+
+This will create the following files in `/etc/letsencrypt/live/`:
+
+```bash
+README
+www.tux1404.tk/
+    cert.pem
+    chain.pem
+    fullchain.pem
+    privkey.pem
+    README
+```
+
+Those files can then be used to [configure a reverse proxy](#how-to-configure-a-reverse-proxy) pointing to a shiny app.
